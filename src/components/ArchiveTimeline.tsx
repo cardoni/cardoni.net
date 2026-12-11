@@ -20,7 +20,7 @@ interface ArchiveTimelineProps {
   data: ArchiveDatum[];
 }
 
-const BAR_COLORS = ['#2556a6', '#db5a3c', '#5f7454', '#151515'];
+const BAR_COLORS = ['#528bff', '#18ac9a', '#9673df', '#697ba5'];
 
 export default function ArchiveTimeline({ data }: ArchiveTimelineProps) {
   return (

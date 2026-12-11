@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Newsreader } from 'next/font/google';
+import Arrow from '@/components/Arrow';
 import Link from 'next/link';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
@@ -10,12 +10,6 @@ import SocialIcon from '@/components/SocialIcon';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import TooltipProvider from '@/components/TooltipProvider';
 import { siteConfig, SITE_URL, serializeJsonLd } from '@/lib/site';
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-newsreader',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +22,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
   creator: siteConfig.author.name,
   publisher: siteConfig.author.name,
-  category: 'Technology and philosophy',
+  category: 'Software engineering',
   alternates: {
     types: { 'application/atom+xml': siteConfig.feed.url },
   },
@@ -41,7 +35,7 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  archives: ['/categories', '/tags'],
+  archives: ['/writing', '/categories', '/tags'],
   referrer: 'origin-when-cross-origin',
   formatDetection: {
     email: false,
@@ -92,12 +86,10 @@ const siteJsonLd = {
         '@type': 'CollegeOrUniversity',
         name: 'California State University, Northridge',
       },
-      knowsAbout: [
-        'Software engineering',
-        'Technology',
-        'Philosophy',
-        'Technology ethics',
-      ],
+      jobTitle: 'Lead Software Engineer',
+      worksFor: { '@type': 'Organization', name: 'U.S. Bank' },
+      image: `${SITE_URL}/images/greg-cardoni.jpg`,
+      knowsAbout: ['Backend engineering', 'Cloud infrastructure', 'Applied AI', 'Computer vision', 'Philosophy'],
     },
     {
       '@type': 'WebSite',
@@ -122,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.locale}
-      className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
@@ -130,7 +122,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <TooltipProvider>
             <a className="skip-link" href="#main-content">
               Skip to content
@@ -139,28 +131,20 @@ export default function RootLayout({
             <main id="main-content">{children}</main>
             <footer className="site-footer">
               <div className="site-shell footer-grid">
-                <div>
-                  <p className="eyebrow">Cardoni.net</p>
-                  <p className="footer-statement font-reading">
-                    Notes on making software—and making sense of it.
-                  </p>
+                <a className="footer-email" href={`mailto:${siteConfig.author.email}`}>
+                  {siteConfig.author.email} <Arrow direction="up-right" />
+                </a>
+                <div className="footer-socials">
+                  <SocialIcon platform="github" />
+                  <SocialIcon platform="linkedin" />
+                  <SocialIcon platform="x" />
                 </div>
-                <div className="footer-contact">
-                  <p>Written by {siteConfig.author.name}</p>
-                  <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
-                  <nav className="footer-archive-links" aria-label="Browse the archive">
-                    <Link href="/categories">Categories</Link>
-                    <Link href="/tags">Tags</Link>
-                  </nav>
-                  <div className="footer-socials" aria-label="Social links">
-                    <SocialIcon platform="x" variant="icon-only" size="md" />
-                    <SocialIcon platform="github" variant="icon-only" size="md" />
-                    <SocialIcon platform="linkedin" variant="icon-only" size="md" />
-                  </div>
-                </div>
-                <p className="footer-colophon">
-                  © {new Date().getFullYear()} {siteConfig.author.name}. Set in Newsreader and Geist.
-                </p>
+                <p>© {new Date().getFullYear()} {siteConfig.author.name}</p>
+                <nav aria-label="Browse the archive">
+                  <Link href="/categories">Categories</Link>
+                  <Link href="/tags">Tags</Link>
+                  <a href="/atom.xml">Atom</a>
+                </nav>
               </div>
             </footer>
           </TooltipProvider>

@@ -109,19 +109,10 @@ describe('PostListItem', () => {
     expect(screen.getByText('nginx').closest('a')).toHaveAttribute('href', '/categories/nginx')
   })
 
-  it('renders with custom delay prop', () => {
-    const { container } = render(<PostListItem post={mockPost} delay={0.5} />)
-    
-    // Should render without errors (motion props are handled by mocked motion components)
-    expect(container.firstChild).toBeInTheDocument()
-  })
-
-  it('renders default delay when none provided', () => {
-    const { container } = render(<PostListItem post={mockPost} />)
-    
-    // Should render without errors
-    expect(container.firstChild).toBeInTheDocument()
-  })
+  it('labels each row visually without reading the index aloud', () => {
+    render(<PostListItem post={mockPost} index={3} />);
+    expect(screen.getByText('03')).toHaveAttribute('aria-hidden', 'true');
+  });
 
   it('has proper accessibility attributes', () => {
     render(<PostListItem post={mockPost} />)

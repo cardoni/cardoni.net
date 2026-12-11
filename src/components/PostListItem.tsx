@@ -1,24 +1,15 @@
-'use client';
-
-import { motion } from 'motion/react';
 import Link from 'next/link';
 import { BlogPost } from '@/types/blog';
 import CategoryBadge from './CategoryBadge';
 
 interface PostListItemProps {
   post: BlogPost;
-  delay?: number;
   index?: number;
 }
 
-export default function PostListItem({ post, delay = 0, index }: PostListItemProps) {
+export default function PostListItem({ post, index }: PostListItemProps) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay }}
-      className="post-row group"
-    >
+    <article className="post-row">
       <div className="post-row-link">
         <span className="post-index" aria-hidden="true">
           {String(index ?? 0).padStart(2, '0')}
@@ -40,7 +31,7 @@ export default function PostListItem({ post, delay = 0, index }: PostListItemPro
             </time>
           </div>
           <Link href={`/${post.slug}`} className="post-row-title-link">
-            <h2 className="font-reading">{post.title}</h2>
+            <h2>{post.title}</h2>
             {post.excerptHtml ? (
               <p dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
             ) : (
@@ -56,6 +47,6 @@ export default function PostListItem({ post, delay = 0, index }: PostListItemPro
         </div>
         <span className="post-read-more">{post.readTime}</span>
       </div>
-    </motion.article>
+    </article>
   );
 }

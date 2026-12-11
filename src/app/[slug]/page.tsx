@@ -130,7 +130,7 @@ export default async function PostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <div className="reading-shell">
-        <Link href="/#writing" className="article-back">
+        <Link href="/writing" className="article-back">
           <span aria-hidden="true">←</span> All writing
         </Link>
 
@@ -168,17 +168,18 @@ export default async function PostPage({ params }: Props) {
             </div>
           </header>
 
-          <figure className="article-hero-image">
-            <Image
-              src={headlineImage}
-              alt={headlineAlt}
-              width={1200}
-              height={630}
-              sizes="(max-width: 860px) 100vw, 832px"
-              priority
-              unoptimized={!post.image}
-            />
-          </figure>
+          {post.image && (
+            <figure className="article-hero-image">
+              <Image
+                src={post.image}
+                alt={headlineAlt}
+                width={1200}
+                height={630}
+                sizes="(max-width: 860px) 100vw, 832px"
+                preload
+              />
+            </figure>
+          )}
 
           <PostBody content={post.content} />
 
@@ -191,9 +192,9 @@ export default async function PostPage({ params }: Props) {
 
           <footer className="article-author-card">
             <p className="eyebrow">About the author</p>
-            <h2 className="font-reading">Greg Cardoni writes at the seam between systems and ideas.</h2>
+            <h2 className="font-reading">Greg Cardoni</h2>
             <p>
-              A software engineer with a philosophy degree, Greg writes about technology, craft, and consequences.
+              I’m a lead software engineer in Los Angeles working on backend systems, infrastructure, and applied AI.
             </p>
             <div>
               <Link href="/about">More about Greg</Link>
@@ -209,7 +210,7 @@ export default async function PostPage({ params }: Props) {
         <aside className="site-shell related-writing" aria-labelledby="related-title">
           <div>
             <p className="eyebrow">Keep reading</p>
-            <h2 id="related-title" className="font-reading">From the same notebook.</h2>
+            <h2 id="related-title" className="font-reading">Related writing</h2>
           </div>
           <div className="related-links">
             {relatedPosts.map((related) => (

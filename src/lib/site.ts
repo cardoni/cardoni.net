@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://cardoni.net';
-export const SOCIAL_IMAGE_VERSION = '2026-08-08.1';
-export const SITE_LAST_MODIFIED = '2026-08-08';
+export const SOCIAL_IMAGE_VERSION = '2026-12-11.1';
+export const SITE_LAST_MODIFIED = '2026-12-11';
 export const DISQUS_SHORTNAME = 'cardoni';
 
 export function versionedSocialImageUrl(pathname: string) {
@@ -17,11 +17,11 @@ export function legacyDisqusThreadUrl(slug: string) {
 
 export const siteConfig = {
   name: 'Cardoni.net',
-  title: 'Greg Cardoni — Technology & Philosophy',
+  title: 'Greg Cardoni — Lead Software Engineer',
   locale: 'en-US',
   openGraphLocale: 'en_US',
   description:
-    'Essays by Greg Cardoni on software engineering, technology, philosophy, and the human questions behind the tools we build. New notes on craft and ideas.',
+    'Los Angeles software engineer specializing in backend systems, cloud infrastructure, and applied AI. Selected projects, experience, and technical writing.',
   feed: {
     title: 'Cardoni.net — Essays by Greg Cardoni',
     url: `${SITE_URL}/atom.xml`,
@@ -39,11 +39,11 @@ export const siteConfig = {
     ],
   },
   socialImage: {
-    url: versionedSocialImageUrl('/images/editorial-hero.jpg'),
+    url: versionedSocialImageUrl('/profile-image'),
     width: 1200,
     height: 630,
-    alt: 'Abstract editorial collage connecting classical geometry, architecture, and computational systems.',
-    type: 'image/jpeg',
+    alt: 'Greg Cardoni, Lead Software Engineer in Los Angeles.',
+    type: 'image/png',
   },
 } as const;
 

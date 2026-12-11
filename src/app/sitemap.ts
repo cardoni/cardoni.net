@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { projects } from '@/data/work';
 import { getAllPosts } from '@/lib/mdx';
 import { SITE_LAST_MODIFIED, SITE_URL, versionedSocialImageUrl } from '@/lib/site';
 import { getTaxonomyTerms } from '@/lib/taxonomy';
@@ -29,6 +30,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/writing`,
+      lastModified: archiveLastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    ...projects.map(({ slug }) => ({
+      url: `${SITE_URL}/work/${slug}`,
+      lastModified: new Date(SITE_LAST_MODIFIED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/categories`,
       lastModified: archiveLastModified,

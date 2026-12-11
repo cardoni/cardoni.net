@@ -96,7 +96,7 @@ export default async function CategoryPage({ params }: Props) {
 
         <div className="post-list">
           {posts.map((post, index) => (
-            <PostListItem key={post.slug} post={post} delay={index * 0.05} index={index + 1} />
+            <PostListItem key={post.slug} post={post} index={index + 1} />
           ))}
         </div>
         <TaxonomyLinks

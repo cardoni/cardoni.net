@@ -45,6 +45,7 @@ public/*
 public/images/*
 public/media/*
 !public/images/editorial-hero.jpg
+!public/images/greg-cardoni.jpg
 !public/images/editorial-hero.png
 !public/media/*.png
 .deploy/
