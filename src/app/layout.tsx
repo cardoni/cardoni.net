@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Newsreader } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import Link from 'next/link';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SocialIcon from '@/components/SocialIcon';
@@ -14,6 +12,20 @@ import { siteConfig, SITE_URL, serializeJsonLd } from '@/lib/site';
 const newsreader = Newsreader({
   subsets: ['latin'],
   variable: '--font-newsreader',
+  display: 'swap',
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-plex-sans',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
 
@@ -28,7 +40,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
   creator: siteConfig.author.name,
   publisher: siteConfig.author.name,
-  category: 'Technology and philosophy',
+  category: 'Software engineering and applied AI',
   alternates: {
     types: { 'application/atom+xml': siteConfig.feed.url },
   },
@@ -41,7 +53,7 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  archives: ['/categories', '/tags'],
+  archives: ['/writing', '/categories', '/tags'],
   referrer: 'origin-when-cross-origin',
   formatDetection: {
     email: false,
@@ -85,18 +97,28 @@ const siteJsonLd = {
       '@type': 'Person',
       '@id': siteConfig.author.id,
       name: siteConfig.author.name,
+      jobTitle: 'Lead Software Engineer, Platform Engineering & Cloud Operations',
       url: SITE_URL,
       email: `mailto:${siteConfig.author.email}`,
       sameAs: siteConfig.author.sameAs,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'U.S. Bank',
+      },
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'California State University, Northridge',
       },
       knowsAbout: [
-        'Software engineering',
-        'Technology',
+        'Backend engineering',
+        'Cloud platform engineering',
+        'Amazon Web Services (AWS)',
+        'Microsoft Azure',
+        'Applied AI systems',
+        'Model evaluation',
+        'Distributed systems',
+        'Developer SDKs',
         'Philosophy',
-        'Technology ethics',
       ],
     },
     {
@@ -122,7 +144,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.locale}
-      className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
@@ -138,29 +160,45 @@ export default function RootLayout({
             <SiteHeader />
             <main id="main-content">{children}</main>
             <footer className="site-footer">
-              <div className="site-shell footer-grid">
-                <div>
-                  <p className="eyebrow">Cardoni.net</p>
-                  <p className="footer-statement font-reading">
-                    Notes on making software—and making sense of it.
-                  </p>
-                </div>
-                <div className="footer-contact">
-                  <p>Written by {siteConfig.author.name}</p>
-                  <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
-                  <nav className="footer-archive-links" aria-label="Browse the archive">
-                    <Link href="/categories">Categories</Link>
-                    <Link href="/tags">Tags</Link>
-                  </nav>
-                  <div className="footer-socials" aria-label="Social links">
-                    <SocialIcon platform="x" variant="icon-only" size="md" />
-                    <SocialIcon platform="github" variant="icon-only" size="md" />
-                    <SocialIcon platform="linkedin" variant="icon-only" size="md" />
+              <div className="site-shell footer-frame">
+                <div className="footer-grid">
+                  <div className="footer-brand">
+                    <p className="eyebrow">cardoni.net // Los Angeles, CA</p>
+                    <p className="footer-statement font-reading">
+                      Reliable backend infrastructure, multi-cloud platforms, and applied AI built for real operations.
+                    </p>
+                  </div>
+
+                  <div className="footer-columns">
+                    <nav className="footer-nav" aria-label="Footer navigation">
+                      <p className="footer-col-label">Index</p>
+                      <Link href="/">Overview</Link>
+                      <Link href="/work">Selected Work</Link>
+                      <Link href="/about">About &amp; Experience</Link>
+                      <Link href="/writing">Writing</Link>
+                      <Link href="/categories">Categories</Link>
+                      <Link href="/tags">Tags</Link>
+                    </nav>
+
+                    <div className="footer-contact">
+                      <p className="footer-col-label">Direct</p>
+                      <a href={`mailto:${siteConfig.author.email}`} className="footer-email">
+                        {siteConfig.author.email}
+                      </a>
+                      <a href="/atom.xml">Atom Feed</a>
+                      <div className="footer-socials" aria-label="Social links">
+                        <SocialIcon platform="github" variant="icon-only" size="md" />
+                        <SocialIcon platform="linkedin" variant="icon-only" size="md" />
+                        <SocialIcon platform="x" variant="icon-only" size="md" />
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <p className="footer-colophon">
-                  © {new Date().getFullYear()} {siteConfig.author.name}. Set in Newsreader and Geist.
-                </p>
+
+                <div className="footer-colophon">
+                  <span>© {new Date().getFullYear()} {siteConfig.author.name}</span>
+                  <span>Set in Newsreader, IBM Plex Sans &amp; IBM Plex Mono · Native CSS Grid, Subgrid &amp; OKLCH</span>
+                </div>
               </div>
             </footer>
           </TooltipProvider>

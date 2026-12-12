@@ -130,7 +130,7 @@ export default async function PostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <div className="reading-shell">
-        <Link href="/#writing" className="article-back">
+        <Link href="/writing" className="article-back">
           <span aria-hidden="true">←</span> All writing
         </Link>
 
@@ -191,12 +191,14 @@ export default async function PostPage({ params }: Props) {
 
           <footer className="article-author-card">
             <p className="eyebrow">About the author</p>
-            <h2 className="font-reading">Greg Cardoni writes at the seam between systems and ideas.</h2>
+            <h2 className="font-reading">Greg Cardoni builds backend systems, cloud platforms, and applied AI.</h2>
             <p>
-              A software engineer with a philosophy degree, Greg writes about technology, craft, and consequences.
+              VP, Lead Software Engineer in Platform Engineering &amp; Cloud Operations at U.S. Bank with 14+ years
+              shipping production software across AWS, Azure, and startup environments.
             </p>
             <div>
-              <Link href="/about">More about Greg</Link>
+              <Link href="/about">About &amp; Experience</Link>
+              <Link href="/work">Selected Work</Link>
               <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
             </div>
           </footer>

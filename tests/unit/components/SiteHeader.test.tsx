@@ -28,8 +28,9 @@ describe('SiteHeader', () => {
   it('renders the primary navigation links', () => {
     render(<SiteHeader />);
 
-    expect(screen.getByRole('link', { name: 'Posts' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/work');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/writing');
   });
 
   it('marks the exact active page with aria-current', () => {
@@ -37,33 +38,40 @@ describe('SiteHeader', () => {
     render(<SiteHeader />);
 
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Posts' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Work' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Writing' })).not.toHaveAttribute('aria-current');
   });
 
-  it('marks nested non-root routes as active', () => {
-    mockUsePathname.mockReturnValue('/about/elsewhere');
-    render(<SiteHeader />);
+  it('marks nested work and taxonomy routes under their parent section', () => {
+    mockUsePathname.mockReturnValue('/work/hearthguard');
+    const { rerender } = render(<SiteHeader />);
 
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
+
+    mockUsePathname.mockReturnValue('/categories/nginx');
+    rerender(<SiteHeader />);
+
+    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('does not treat every post as the root route', () => {
-    mockUsePathname.mockReturnValue('/an-essay');
+  it('does not mark top-level nav links active on individual post slugs', () => {
+    mockUsePathname.mockReturnValue('/a-b-testing-with-nginx');
     render(<SiteHeader />);
 
-    expect(screen.getByRole('link', { name: 'Posts' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Work' })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Writing' })).not.toHaveAttribute('aria-current');
   });
 
   it('uses canonical HTTPS social profile links with identity rel values', () => {
     render(<SiteHeader />);
 
-    const xLink = screen.getByRole('link', { name: 'Follow on X' });
     const githubLink = screen.getByRole('link', { name: 'Follow on GitHub' });
+    const linkedinLink = screen.getByRole('link', { name: 'Connect on LinkedIn' });
 
-    expect(xLink).toHaveAttribute('href', 'https://x.com/cardoni');
     expect(githubLink).toHaveAttribute('href', 'https://github.com/cardoni');
-    expect(xLink).toHaveAttribute('rel', 'me noopener noreferrer');
+    expect(linkedinLink).toHaveAttribute('href', 'https://www.linkedin.com/in/cardoni');
     expect(githubLink).toHaveAttribute('rel', 'me noopener noreferrer');
+    expect(linkedinLink).toHaveAttribute('rel', 'me noopener noreferrer');
   });
 });

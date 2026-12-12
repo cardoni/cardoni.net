@@ -6,8 +6,9 @@ import SocialIcon from './SocialIcon';
 import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Posts' },
+  { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
+  { href: '/writing', label: 'Writing' },
 ];
 
 export default function SiteHeader() {
@@ -18,14 +19,17 @@ export default function SiteHeader() {
       <div className="site-shell">
         <nav className="site-nav" aria-label="Primary navigation">
           <Link href="/" className="wordmark" aria-label="Cardoni.net home">
-            Cardoni<span aria-hidden="true">·</span>net
+            cardoni.net<span className="wordmark-mark" aria-hidden="true" />
           </Link>
 
           <div className="nav-actions">
             <div className="nav-links">
               {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href ||
-                  (item.href !== '/' && pathname.startsWith(item.href));
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`) ||
+                  (item.href === '/writing' &&
+                    (pathname.startsWith('/categories') || pathname.startsWith('/tag')));
 
                 return (
                   <Link
@@ -40,13 +44,14 @@ export default function SiteHeader() {
               })}
             </div>
             <div className="nav-utilities">
-              <SocialIcon platform="x" variant="icon-only" size="md" className="p-2" />
-              <SocialIcon platform="github" variant="icon-only" size="md" className="p-2" />
+              <SocialIcon platform="github" variant="icon-only" size="sm" className="nav-icon-btn" />
+              <SocialIcon platform="linkedin" variant="icon-only" size="sm" className="nav-icon-btn" />
               <ThemeToggle />
             </div>
           </div>
         </nav>
       </div>
+      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

@@ -46,6 +46,7 @@ public/images/*
 public/media/*
 !public/images/editorial-hero.jpg
 !public/images/editorial-hero.png
+!public/images/greg-cardoni.jpg
 !public/media/*.png
 .deploy/
 _config.yml

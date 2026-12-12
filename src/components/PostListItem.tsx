@@ -14,9 +14,9 @@ interface PostListItemProps {
 export default function PostListItem({ post, delay = 0, index }: PostListItemProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay }}
+      transition={{ duration: 0.35, delay }}
       className="post-row group"
     >
       <div className="post-row-link">
@@ -25,7 +25,7 @@ export default function PostListItem({ post, delay = 0, index }: PostListItemPro
         </span>
         <div className="post-row-main">
           <div className="post-meta">
-            <div className="flex flex-wrap gap-2">
+            <div className="post-meta-cats">
               {post.categories.map((category) => (
                 <CategoryBadge key={category} category={category} variant="compact" />
               ))}

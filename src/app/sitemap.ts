@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { CASE_STUDIES } from '@/data/portfolio';
 import { getAllPosts } from '@/lib/mdx';
 import { SITE_LAST_MODIFIED, SITE_URL, versionedSocialImageUrl } from '@/lib/site';
 import { getTaxonomyTerms } from '@/lib/taxonomy';
@@ -24,9 +25,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/work`,
+      lastModified: new Date(SITE_LAST_MODIFIED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/about`,
       lastModified: new Date(SITE_LAST_MODIFIED),
       changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/writing`,
+      lastModified: archiveLastModified,
+      changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
@@ -43,6 +56,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const caseStudyRoutes = CASE_STUDIES.map((study) => ({
+    url: `${SITE_URL}/work/${study.slug}`,
+    lastModified: new Date(SITE_LAST_MODIFIED),
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }));
+
   const postRoutes = posts.map((post) => ({
     url: `${SITE_URL}/${post.slug}`,
     lastModified: new Date(post.updated || post.date),
@@ -51,26 +71,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: [versionedSocialImageUrl(post.image || `/${post.slug}/opengraph-image`)],
   }));
 
-  const categoryRoutes = categories.map((term) => {
-    return {
+  const categoryRoutes = categories.map((term) => ({
+    url: `${SITE_URL}${term.href}`,
+    lastModified: latestArchiveDate(term.posts),
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
+  }));
+
+  const tagRoutes = tags
+    .filter((term) => term.count > 1)
+    .map((term) => ({
       url: `${SITE_URL}${term.href}`,
       lastModified: latestArchiveDate(term.posts),
       changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    };
-  });
+      priority: 0.4,
+    }));
 
-  // Thin single-post tag archives are noindex'd, so keep them out of the sitemap.
-  const tagRoutes = tags
-    .filter((term) => term.count > 1)
-    .map((term) => {
-      return {
-        url: `${SITE_URL}${term.href}`,
-        lastModified: latestArchiveDate(term.posts),
-        changeFrequency: 'monthly' as const,
-        priority: 0.4,
-      };
-    });
-
-  return [...staticRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes];
+  return [...staticRoutes, ...caseStudyRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes];
 }

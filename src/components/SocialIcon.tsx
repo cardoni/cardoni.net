@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { SOCIAL_LINKS, SOCIAL_ICONS } from '@/lib/social-links';
 
 type SocialPlatform = keyof typeof SOCIAL_LINKS;
@@ -15,15 +14,15 @@ interface SocialIconProps {
 
 const sizeClasses = {
   sm: 'w-4 h-4',
-  md: 'w-5 h-5',
-  lg: 'w-6 h-6',
+  md: 'w-[18px] h-[18px]',
+  lg: 'w-5 h-5',
 };
 
 export default function SocialIcon({
   platform,
   variant = 'icon-only',
   className = '',
-  size = 'md'
+  size = 'md',
 }: SocialIconProps) {
   const link = SOCIAL_LINKS[platform];
   const iconPath = SOCIAL_ICONS[platform];
@@ -36,44 +35,30 @@ export default function SocialIcon({
   };
 
   const baseIcon = (
-    <svg className={sizeClasses[size]} fill="currentColor" viewBox="0 0 24 24">
+    <svg className={sizeClasses[size]} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d={iconPath} />
     </svg>
   );
 
-  // Icon-only variant (for headers, footers)
   if (variant === 'icon-only') {
     return (
-      <motion.a
-        {...sharedProps}
-        className={`text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 ${className}`}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-      >
+      <a {...sharedProps} className={`social-icon-link ${className}`.trim()}>
         {baseIcon}
-      </motion.a>
-    );
-  }
-
-  // Text button variant (for sidebars, about page)
-  if (variant === 'text-button') {
-    return (
-      <a
-        {...sharedProps}
-        className={`inline-flex items-center px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 ${className}`}
-      >
-        {baseIcon}
-        <span className="ml-2">{link.label}</span>
       </a>
     );
   }
 
-  // Button variant (compact buttons like in sidebar)
+  if (variant === 'text-button') {
+    return (
+      <a {...sharedProps} className={`btn-secondary ${className}`.trim()}>
+        {baseIcon}
+        <span>{link.label}</span>
+      </a>
+    );
+  }
+
   return (
-    <a
-      {...sharedProps}
-      className={`flex-1 text-center px-3 py-2 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 ${className}`}
-    >
+    <a {...sharedProps} className={`btn-secondary ${className}`.trim()}>
       {link.label}
     </a>
   );
